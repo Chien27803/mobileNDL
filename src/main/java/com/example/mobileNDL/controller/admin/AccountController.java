@@ -8,6 +8,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,7 +19,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AccountController {
     AccountAdminService accountAdminService;
-    @GetMapping
+    @GetMapping("/pagination")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<?> pagination(@RequestParam(name="page") Long page,@RequestParam(name="size") Long size) {
 
         return ResponseEntity.ok()

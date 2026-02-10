@@ -19,6 +19,8 @@ public class CategoryEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
+    @Column(name = "parent_id")
+    Long parentId;
     @Column(name="name")
     String name;
     @Column(name = "deleted", columnDefinition = "tinyint(1)")

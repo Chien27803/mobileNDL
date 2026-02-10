@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
@@ -68,9 +69,13 @@ public class UserServiceImpl implements UserService {
         if (!passwordEncoder.matches(password, user.getPassword())) {
             throw new RuntimeException("Sai mật khẩu");
         }
+        List<String> roles = user.getRoles()
+                .stream()
+                .map(RoleEntity::getCode)
+                .toList();
 
-        String accessToken = jwtTokenProvider.generateAccessToken(user.getEmail());
-        String refreshToken = jwtTokenProvider.generateRefreshToken(user.getEmail());
+        String accessToken = jwtTokenProvider.generateAccessToken(user.getEmail(),roles);
+        String refreshToken = jwtTokenProvider.generateRefreshToken(user.getEmail(),roles);
         RefreshToken redisToken = RefreshToken.builder()
                 .id(refreshToken) // Key chính là chuỗi token
                 .email(user.getEmail())  // Lưu thêm email để sau này dễ tìm kiếm
