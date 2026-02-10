@@ -15,12 +15,12 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/user")
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class UserClientController {
     UserService userService;
-    @PostMapping("/user")
+    @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody UserEntity userEntity) {
         userService.registerUser(userEntity);
         return ResponseEntity.ok()

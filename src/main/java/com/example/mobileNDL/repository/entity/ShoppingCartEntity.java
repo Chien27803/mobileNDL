@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name="shoppingcart")
 @Getter
@@ -21,6 +24,8 @@ public class ShoppingCartEntity {
     @JoinColumn(name="user_id",nullable = false)
             @JsonBackReference
     UserEntity user;
+    @OneToMany(mappedBy = "shoppingcart")
+    List<ProductShoppingCartEntity> product_shopping_cart = new ArrayList<>();
 
 
 }

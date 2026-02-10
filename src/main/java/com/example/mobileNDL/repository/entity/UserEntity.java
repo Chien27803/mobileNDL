@@ -1,5 +1,6 @@
 package com.example.mobileNDL.repository.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
@@ -9,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name="user")
+@Table(name="users")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -53,6 +54,16 @@ public class UserEntity extends BaseEntity {
     // address
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     List<UserAddressEntity> addresses = new ArrayList<>();
+    //order
+    @OneToMany(mappedBy = "user")
+    @JsonIgnore
+    List<OrderEntity> orders = new ArrayList<>();
+    //feedback
+    @OneToMany(mappedBy = "user")
+    List<FeedBackEntity> feedBacks = new ArrayList<>();
+    //appointment
+    @OneToMany(mappedBy = "user")
+    List<AppointmentEntity> appointments = new ArrayList<>();
 
 
 }

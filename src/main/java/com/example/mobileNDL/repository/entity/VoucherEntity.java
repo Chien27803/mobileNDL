@@ -26,8 +26,8 @@ public class VoucherEntity {
     UserEntity user;
     @Column(name="code")
     String code;
-    @Column(name = "discount_amount", precision = 15, scale = 2)
-    private BigDecimal discountAmount;
+    @Column(name = "discount_amount")
+    Float discountAmount;
     @Column(name="used",columnDefinition = "tinyint(1)")
     Boolean used;
     @Column(name="creat_at")

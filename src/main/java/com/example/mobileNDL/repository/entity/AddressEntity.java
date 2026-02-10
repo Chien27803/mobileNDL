@@ -28,4 +28,7 @@ public class AddressEntity {
     // user_address
     @OneToMany(mappedBy = "address", fetch = FetchType.LAZY)
     List<UserAddressEntity> userAddresses = new ArrayList<>();
+    // order
+    @OneToOne(mappedBy = "address")
+    OrderEntity order;
 }
