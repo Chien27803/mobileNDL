@@ -28,4 +28,10 @@ public class CategoryEntity {
     @OneToMany(mappedBy = "category")
     List<ProductEntity> products = new ArrayList<>();
 
+    @PrePersist
+    protected void onCreate() {
+        this.deleted = false;
+        if (this.parentId == null) this.parentId = 0L;
+    }
+
 }

@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @Builder
@@ -12,7 +14,7 @@ import lombok.Setter;
 public class AuthenResponse {
     String access_token;
     Boolean valid;
-    String email;
+    String username;
     String avatar;
-    String refreshToken;
+    List<String> roles;
 }

@@ -24,11 +24,11 @@ public class ApplicationConffig {
     ApplicationRunner init(UserRepository userRepository, RoleRepository roleRepository) {
         return args -> {
 
-            if (userRepository.findByEmail("ndl@admin.com").isEmpty()) {
+            if (userRepository.findByUsername("admin").isEmpty()) {
 
                     RoleEntity roleEntity = roleRepository.findByCode("ADMIN").orElseThrow(()-> new RuntimeException("ko tìm thấy role admin"));
                     UserEntity userEntity = UserEntity.builder()
-                            .email("ndl@admin.com")
+                            .username("admin")
                             .password(passwordEncoder.encode("12345"))
                             .roles(List.of(roleEntity))
                             .build();

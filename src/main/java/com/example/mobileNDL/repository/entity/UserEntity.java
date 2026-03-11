@@ -24,8 +24,8 @@ public class UserEntity extends BaseEntity {
 
     @Column(name="email")
     String email;
-    @Column(name="name")
-    String name;
+    @Column(name="username")
+    String username;
     @Column(name="password")
     String password;
     @Column(name="avatar")

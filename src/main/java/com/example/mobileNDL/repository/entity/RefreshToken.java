@@ -1,6 +1,6 @@
 package com.example.mobileNDL.repository.entity;
 
-import jakarta.persistence.Id;
+import org.springframework.data.annotation.Id;
 import lombok.*;
 import org.springframework.data.redis.core.RedisHash;
 import org.springframework.data.redis.core.index.Indexed;
@@ -10,11 +10,11 @@ import org.springframework.data.redis.core.index.Indexed;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@RedisHash(value = "refresh_token", timeToLive = 604800) // TTL: 7 ngày (tính bằng giây)
+@RedisHash(value = "refresh_token", timeToLive = 86400) // TTL: 1 ngày (tính bằng giây)
 public class RefreshToken {
     @Id
     private String id; // Đây chính là chuỗi Refresh Token
 
     @Indexed
-    private String email; // Dùng để tìm kiếm token theo user
+    private String username; // Dùng để tìm kiếm token theo user
 }

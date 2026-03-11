@@ -1,5 +1,6 @@
 package com.example.mobileNDL.controller.client;
 
+import com.example.mobileNDL.model.request.client.RegisterRequest;
 import com.example.mobileNDL.model.response.ApiResponseDTO;
 import com.example.mobileNDL.repository.entity.UserEntity;
 import com.example.mobileNDL.service.UserService;
@@ -19,8 +20,8 @@ import java.util.List;
 public class UserClientController {
     UserService userService;
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody UserEntity userEntity) {
-        userService.registerUser(userEntity);
+    public ResponseEntity<?> register(@RequestBody RegisterRequest registerRequest) {
+        userService.registerUser(registerRequest);
         return ResponseEntity.ok()
                 .body(ApiResponseDTO.<Void>builder()
                         .message("Register successfully!")

@@ -15,7 +15,7 @@ import lombok.experimental.FieldDefaults;
 public class UserDTO {
     Long id;
     String email;
-    String name;
+    String username;
     String avatar;
     String phone;
 }
